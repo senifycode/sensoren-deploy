@@ -120,6 +120,10 @@ Configure volume mappings in Coolify:
 - **Primary Domain**: `sensore.senify.de` (points to port 80)
 - **MQTT Ports**: Open ports 1883 and 8883 on your server firewall
   - IoT devices connect to: `mqtt://sensore.senify.de:8883`
+- **MQTT over WebSocket**: set the `broker-service` domain to `https://mqtt-sensoren.juliiian.de:9001`
+  - Cloudflare Tunnel: covered by the wildcard `*.juliiian.de` → `https://localhost:443` (Traefik)
+  - IoT devices connect to: `wss://mqtt-sensoren.juliiian.de` (port 443)
+  - Do not publish port 9001, it is unencrypted
 
 ### Step 5: Deploy
 
