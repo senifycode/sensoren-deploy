@@ -63,11 +63,10 @@ services:
         ports:
             - '1883:1883'
             - '8883:8883'
-        # MQTT over WebSocket, reached through Cloudflare Tunnel -> Traefik only.
-        # Coolify domain for this service: https://mqtt-sensoren.juliiian.de:9001
-        expose:
-            - '9001'
         environment:
+            # MQTT over WebSocket, reached through Cloudflare Tunnel -> Traefik only.
+            # Coolify domain for this service: https://mqtt-sensoren.juliiian.de:9001
+            - SERVICE_FQDN_MQTT_9001
             - NODE_ENV=${NODE_ENV:-production}
             - ORIGIN=${ORIGIN:-https://sensore.senify.de}
             - DATABASE_URL=${DATABASE_URL}
