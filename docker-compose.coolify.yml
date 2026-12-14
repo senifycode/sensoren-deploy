@@ -63,6 +63,9 @@ services:
         ports:
             - '1883:1883'
             - '8883:8883'
+        # Internal only. Coolify routes the domain to this port, without it it picks 1883
+        expose:
+            - '9001'
         environment:
             # MQTT over WebSocket, reached through Cloudflare Tunnel -> Traefik only.
             # Coolify domain for this service: https://mqtt-sensoren.juliiian.de:9001
